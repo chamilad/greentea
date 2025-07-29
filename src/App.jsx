@@ -6,8 +6,11 @@ import { auth } from './firebase'
 import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth'
 import React from 'react'
 import { storage } from './firebase'
-import { getDownloadURL, ref, uploadBytes } from 'firebase/storage'
-import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, where } from 'firebase/firestore'
+import { getBlob, ref as storageRef } from 'firebase/storage'
+import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, where, deleteDoc, doc } from 'firebase/firestore'
+import { deleteObject } from 'firebase/storage'
+import PhotoItem from './components/PhotoItem'
+import PhotoUploadForm from './components/PhotoUploadForm'
 
 const db = getFirestore()
 
@@ -20,6 +23,9 @@ function App() {
   const [description, setDescription] = useState('')
   const [uploading, setUploading] = useState(false)
   const [photos, setPhotos] = useState([])
+  const [deletingIds, setDeletingIds] = useState([])
+
+  const MAX_FILE_SIZE = 9 * 1024 * 1024; // 9MB
 
   // Listen for auth state changes
   React.useEffect(() => {
@@ -58,19 +64,30 @@ function App() {
   }
 
   const handleFileChange = (e) => {
-    setFile(e.target.files[0])
+    const selectedFile = e.target.files[0]
+    if (selectedFile && selectedFile.size > MAX_FILE_SIZE) {
+      setError('File size must be 9MB or less.')
+      setFile(null)
+      return
+    }
+    setError('')
+    setFile(selectedFile)
   }
 
   const handleUpload = async (e) => {
     e.preventDefault()
     if (!file || !description) return
+    if (file.size > MAX_FILE_SIZE) {
+      setError('File size must be 9MB or less.')
+      return
+    }
     setUploading(true)
     try {
-      const storageRef = ref(storage, `photos/${user.uid}/${Date.now()}_${file.name}`)
-      await uploadBytes(storageRef, file)
-      const url = await getDownloadURL(storageRef)
+      const storagePath = `photos/${user.uid}/${Date.now()}_${file.name}`
+      const ref = storageRef(storage, storagePath)
+      await uploadBytes(ref, file)
       await addDoc(collection(db, 'photos'), {
-        url,
+        storagePath,
         description,
         user: user.email,
         uid: user.uid,
@@ -84,6 +101,19 @@ function App() {
     setUploading(false)
   }
 
+  const handleDeletePhoto = async (photo) => {
+    setDeletingIds(ids => [...ids, photo.id])
+    try {
+      // Remove Firestore doc
+      await deleteDoc(doc(db, 'photos', photo.id))
+      // Remove file from Storage
+      await deleteObject(storageRef(storage, photo.storagePath))
+    } catch (err) {
+      setError('Failed to delete photo: ' + err.message)
+    }
+    setDeletingIds(ids => ids.filter(id => id !== photo.id))
+  }
+
   if (user) {
     return (
       <div style={{ textAlign: 'center', marginTop: '2rem' }}>
@@ -91,30 +121,25 @@ function App() {
         <button onClick={handleLogout}>Logout</button>
         <hr style={{ margin: '2rem 0' }} />
         <h3>Upload a Photo</h3>
-        <form onSubmit={handleUpload} style={{ marginBottom: 32 }}>
-          <input type="file" accept="image/*" onChange={handleFileChange} required />
-          <br />
-          <input
-            type="text"
-            placeholder="Description"
-            value={description}
-            onChange={e => setDescription(e.target.value)}
-            required
-            style={{ width: 240, margin: '8px 0' }}
-          />
-          <br />
-          <button type="submit" disabled={uploading}>{uploading ? 'Uploading...' : 'Upload'}</button>
-        </form>
-        {error && <p style={{ color: 'red' }}>{error}</p>}
+        <PhotoUploadForm
+          file={file}
+          description={description}
+          uploading={uploading}
+          error={error}
+          onFileChange={handleFileChange}
+          onDescriptionChange={e => setDescription(e.target.value)}
+          onUpload={handleUpload}
+        />
         <h3>Timeline</h3>
         <div>
           {photos.length === 0 && <p>No photos yet.</p>}
           {photos.map(photo => (
-            <div key={photo.id} style={{ border: '1px solid #ccc', margin: '16px auto', padding: 16, maxWidth: 400 }}>
-              <img src={photo.url} alt={photo.description} style={{ maxWidth: '100%' }} />
-              <p>{photo.description}</p>
-              <small>Uploaded by {photo.user} on {photo.createdAt?.toDate ? photo.createdAt.toDate().toLocaleString() : new Date(photo.createdAt).toLocaleString()}</small>
-            </div>
+            <PhotoItem
+              key={photo.id}
+              photo={photo}
+              onDelete={handleDeletePhoto}
+              deleting={deletingIds.includes(photo.id)}
+            />
           ))}
         </div>
       </div>
