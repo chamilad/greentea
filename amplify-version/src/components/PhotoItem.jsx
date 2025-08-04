@@ -13,7 +13,7 @@ function PhotoItem({ photo, onDelete, deleting }) {
     async function fetchImage() {
       try {
         const url = await getUrl({
-          path: photo.fileName,
+          path: photo.fileUrl,
           options: {
             accessLevel: 'private',
             validateObjectExistence: true
@@ -31,7 +31,7 @@ function PhotoItem({ photo, onDelete, deleting }) {
     return () => {
       revoked = true
     }
-  }, [photo.fileName])
+  }, [photo.fileUrl])
 
   const handleDelete = async () => {
     try {
