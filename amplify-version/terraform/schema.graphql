@@ -1,0 +1,30 @@
+type Photo {
+  id: ID!
+  fileName: String!
+  description: String!
+  fileUrl: String!
+  createdAt: AWSDateTime!
+  updatedAt: AWSDateTime!
+  userOwner: String!
+}
+
+type Query {
+  listPhotos: [Photo]
+}
+
+type Mutation {
+  createPhoto(input: CreatePhotoInput!): Photo
+  deletePhoto(input: DeletePhotoInput!): Photo
+}
+
+input CreatePhotoInput {
+  fileName: String!
+  description: String!
+  fileUrl: String!
+}
+
+input DeletePhotoInput {
+  id: ID!
+}
+
+scalar AWSDateTime 

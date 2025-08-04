@@ -1,12 +1,189 @@
-# React + Vite
+# Greentea Photo App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A beautiful photo sharing application with a greentea theme, available in both Firebase and AWS Amplify implementations.
 
-Currently, two official plugins are available:
+## Project Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```
+my-firebase-photo-app/
+├── firebase-version/          # Firebase implementation
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── ...
+├── amplify-version/           # AWS Amplify implementation
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── ...
+└── terraform/                 # AWS infrastructure as code
+    ├── main.tf
+    ├── variables.tf
+    ├── outputs.tf
+    ├── schema.graphql
+    └── setup-env.sh
+```
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- 🌿 **Beautiful Greentea Theme** - Light green color scheme with custom logo
+- 📸 **Photo Upload** - Drag and drop or click to upload photos
+- 🔐 **User Authentication** - Secure sign-up/sign-in with email verification
+- 📱 **Responsive Design** - Works on desktop and mobile devices
+- 🗑️ **Photo Management** - Delete photos with confirmation
+- ⚡ **Real-time Updates** - Instant updates when photos are added/removed
+- 🎨 **Modern UI** - Clean, modern interface with smooth animations
+
+## Firebase Version
+
+The Firebase version uses:
+- **Firebase Authentication** - Email/password authentication
+- **Firebase Storage** - Photo file storage
+- **Firestore** - Photo metadata and user data
+- **React** - Frontend framework
+- **Vite** - Build tool
+
+### Getting Started (Firebase)
+
+1. Navigate to the Firebase version:
+   ```bash
+   cd firebase-version
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Set up Firebase:
+   - Create a Firebase project
+   - Enable Authentication and Storage
+   - Update `src/firebase.js` with your config
+
+4. Start development server:
+   ```bash
+   npm run dev
+   ```
+
+## AWS Amplify Version
+
+The Amplify version uses:
+- **Amazon Cognito** - User authentication and management
+- **Amazon S3** - Photo storage with private access
+- **Amazon DynamoDB** - Photo metadata storage
+- **AWS AppSync** - GraphQL API
+- **React** - Frontend framework
+- **Vite** - Build tool
+
+### Getting Started (Amplify)
+
+1. Deploy AWS infrastructure:
+   ```bash
+   cd terraform
+   terraform init
+   terraform plan
+   terraform apply
+   ```
+
+2. Set up environment variables:
+   ```bash
+   ./setup-env.sh
+   ```
+
+3. Navigate to the Amplify version:
+   ```bash
+   cd ../amplify-version
+   ```
+
+4. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+5. Start development server:
+   ```bash
+   npm run dev
+   ```
+
+## Infrastructure (Terraform)
+
+The Terraform configuration creates:
+
+- **Amazon Cognito User Pool** - User authentication
+- **Amazon Cognito Identity Pool** - Federated identity
+- **Amazon S3 Bucket** - Private photo storage
+- **Amazon DynamoDB Table** - Photo metadata
+- **AWS AppSync API** - GraphQL endpoint
+- **IAM Roles & Policies** - Secure access control
+
+### Deployment
+
+```bash
+cd terraform
+terraform init
+terraform plan
+terraform apply
+```
+
+### Cleanup
+
+```bash
+terraform destroy
+```
+
+⚠️ **Warning**: This will delete all data including user accounts and photos.
+
+## Design Features
+
+### Greentea Branding
+- Custom SVG logo with spilled greentea cup
+- Light green color palette (#4CAF50, #2E7D32, #8BC34A)
+- Steam animation effects
+- Consistent branding across both versions
+
+### UI/UX
+- Floating header with scroll effects
+- Card-based layout
+- Smooth transitions and hover effects
+- Loading states and error handling
+- Responsive design for all screen sizes
+
+## Security
+
+### Firebase Version
+- Firebase Security Rules for Storage and Firestore
+- User-based data isolation
+- Email verification required
+
+### Amplify Version
+- Cognito User Pool with email verification
+- Private S3 access with IAM policies
+- DynamoDB row-level security
+- AppSync authentication required
+
+## Development
+
+Both versions use:
+- **React 18** with hooks
+- **Vite** for fast development
+- **ESLint** for code quality
+- **CSS-in-JS** for styling
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test both versions
+5. Submit a pull request
+
+## License
+
+MIT License - see LICENSE file for details.
+
+## Support
+
+For issues or questions:
+- Check the respective README files in each version directory
+- Review the Terraform documentation
+- Check AWS/Firebase console for service-specific issues
