@@ -2,6 +2,8 @@
 
 A beautiful photo sharing application with a greentea theme, available in both Firebase and AWS Amplify implementations.
 
+> Even this README is vibe-coded. Some details are outdated. Figure out stuff from the code please.
+
 ## Project Structure
 
 ```
@@ -16,12 +18,12 @@ my-firebase-photo-app/
 │   ├── public/
 │   ├── package.json
 │   └── ...
-└── terraform/                 # AWS infrastructure as code
-    ├── main.tf
-    ├── variables.tf
-    ├── outputs.tf
-    ├── schema.graphql
-    └── setup-env.sh
+│   └── terraform/                 # AWS infrastructure as code
+│      ├── main.tf
+│      ├── variables.tf
+│      ├── outputs.tf
+│      ├── schema.graphql
+│      └── setup-env.sh
 ```
 
 ## Features
