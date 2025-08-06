@@ -136,11 +136,12 @@ function App() {
 
   if (user) {
     return (
-      <div style={{ 
-        minHeight: '100vh',
-        background: 'linear-gradient(135deg, #f8fff8 0%, #e8f5e8 100%)'
-      }}>
+      <>
         <Header user={user} onLogout={handleLogout} />
+        <div style={{ 
+          minHeight: '100vh',
+          background: 'linear-gradient(135deg, #f8fff8 0%, #e8f5e8 100%)'
+        }}>
         
         <div style={{ 
           paddingTop: '100px',
@@ -259,20 +260,22 @@ function App() {
             </div>
           </div>
         </div>
-      </div>
+        </div>
+      </>
     )
   }
 
   return (
-    <div style={{ 
-      minHeight: '100vh',
-      background: 'linear-gradient(135deg, #f8fff8 0%, #e8f5e8 100%)',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      padding: '2rem'
-    }}>
+    <>
       <Header />
+      <div style={{ 
+        minHeight: '100vh',
+        background: 'linear-gradient(135deg, #f8fff8 0%, #e8f5e8 100%)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '2rem'
+      }}>
       
       {showSignUp ? (
         <SignUp
@@ -289,8 +292,9 @@ function App() {
           setError={setError}
         />
       )}
-    </div>
+      </div>
+    </>
   )
 }
 
-export default App 
+export default App

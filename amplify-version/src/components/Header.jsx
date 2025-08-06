@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { signOut, getCurrentUser } from 'aws-amplify/auth'
+import { signOut } from 'aws-amplify/auth'
 
 const Header = ({ user, onLogout }) => {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -27,8 +27,11 @@ const Header = ({ user, onLogout }) => {
       style={{
         position: 'fixed',
         top: 0,
-        left: 0,
-        right: 0,
+        left: '50%',
+        transform: 'translateX(-50%)',
+        width: '100vw',
+        minWidth: '100vw',
+        maxWidth: '100vw',
         zIndex: 1000,
         background: isScrolled 
           ? 'rgba(255, 255, 255, 0.95)' 
@@ -44,7 +47,8 @@ const Header = ({ user, onLogout }) => {
         alignItems: 'center',
         boxShadow: isScrolled 
           ? '0 2px 20px rgba(255, 152, 0, 0.15)' 
-          : 'none'
+          : 'none',
+        pointerEvents: 'auto',
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
